@@ -2,7 +2,9 @@ const taskInput = document.getElementById("taskInput");
 const addBtn = document.getElementById("addBtn");
 const taskList = document.getElementById("taskList");
 
-addBtn.addEventListener("click", () => {
+addBtn.addEventListener("click", addTask);
+
+function addTask() {
     const task = taskInput.value.trim();
 
     if (task === "") {
@@ -14,20 +16,21 @@ addBtn.addEventListener("click", () => {
 
     li.innerHTML = `
         <span>${task}</span>
-        <div>
+        <div class="buttons">
             <button class="done">✓</button>
             <button class="delete">❌</button>
         </div>
     `;
 
     taskList.appendChild(li);
+
     taskInput.value = "";
 
-    li.querySelector(".done").onclick = () => {
+    li.querySelector(".done").addEventListener("click", () => {
         li.classList.toggle("completed");
-    };
+    });
 
-    li.querySelector(".delete").onclick = () => {
+    li.querySelector(".delete").addEventListener("click", () => {
         li.remove();
-    };
-});
+    });
+}
